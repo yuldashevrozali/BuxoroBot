@@ -7,9 +7,30 @@ const BOT_TOKEN = process.env.BOT_TOKEN;
 const MONGO_URI = process.env.MONGO_URI;
 const GROUP_ID = process.env.GROUP_ID;
 const ADMIN_IDS = [Number(process.env.ADMIN_ID)];
+const bot = new TelegramBot(BOT_TOKEN);
+
 
 // Telegram bot instance
-const bot = new TelegramBot(BOT_TOKEN, { polling: true });
+const express = require('express');
+const app = express();
+
+app.use(express.json());
+
+app.post(`/bot${BOT_TOKEN}`, (req, res) => {
+  bot.processUpdate(req.body);
+  res.sendStatus(200);
+});
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`🌐 Server running on port ${PORT}`);
+});
+
+if (process.env.RENDER_EXTERNAL_URL) {
+  bot.setWebHook(`${process.env.RENDER_EXTERNAL_URL}/bot${BOT_TOKEN}`);
+}
+
+
 
 // Connect to MongoDB
 mongoose.connect(MONGO_URI)
