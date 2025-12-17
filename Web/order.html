@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h3>🚖 Buyurtma</h3>
+
+<select id="from">
+  <option>Buxoro</option>
+  <option>Toshkent</option>
+  <option>Samarqand</option>
+</select>
+
+<select id="to">
+  <option>Buxoro</option>
+  <option>Toshkent</option>
+  <option>Samarqand</option>
+</select>
+
+<input type="number" id="passengers" placeholder="Yo‘lovchilar (ixtiyoriy)">
+
+<button onclick="send()">Yuborish</button>
+
+<script>
+const tg = Telegram.WebApp;
+function send() {
+  fetch("/order", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from: from.value,
+      to: to.value,
+      passengers: passengers.value || 1,
+      clientId: tg.initDataUnsafe.user.id
+    })
+  });
+  tg.close();
+}
+</script>
+</body>
+</html>
